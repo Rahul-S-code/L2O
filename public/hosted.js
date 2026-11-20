@@ -134,6 +134,28 @@
     a.dataset.hosted = "1";
     menu.insertBefore(a, menu.querySelector("a.btn"));
   }
+  // Link to Estate Monitor (the UC device monitoring dashboard): a tile on the home page and an entry in the menu.
+  // It's a separate app with its own sign-in, so it opens in a new tab and the order in progress here is kept.
+  const ESTATE_URL = CFG.estateMonitorUrl || "https://estate-monitor-production.up.railway.app";
+  function addEstateMonitor() {
+    const menu = document.getElementById("menu");
+    if (menu && !menu.querySelector("[data-estate]")) {
+      const a = document.createElement("a");
+      a.href = ESTATE_URL; a.target = "_blank"; a.rel = "noopener"; a.dataset.estate = "1";
+      a.textContent = "Estate Monitor \u2197"; a.title = "Open Estate Monitor, the device monitoring dashboard, in a new tab";
+      menu.insertBefore(a, menu.querySelector("a.btn"));
+    }
+    const tiles = document.getElementById("tiles");
+    if (tiles && !tiles.querySelector("[data-estate]")) {
+      const u = esc(ESTATE_URL);
+      tiles.insertAdjacentHTML("beforeend",
+        `<article class="tile" data-estate="1"><div class="eyebrow">Monitor</div><h2>Estate Monitor</h2>` +
+        `<p>See the health of your meeting rooms and UC devices: Poly, Logitech, Zoom Rooms, Webex and Teams Rooms, with alerts, lifecycle and SLA. Opens in a new tab with its own sign-in.</p>` +
+        `<ul><li><a href="${u}/" target="_blank" rel="noopener">Device overview</a></li>` +
+        `<li><a href="${u}/#/alerts" target="_blank" rel="noopener">Alerts</a></li></ul>` +
+        `<a class="btn cta" href="${u}/" target="_blank" rel="noopener">Open Estate Monitor \u2197</a></article>`);
+    }
+  }
   // Data files page: show that each file is read from GitHub, with download and history links.
   function decorateData() {
     const v = document.getElementById("v-data"); if (!v) return;
@@ -175,6 +197,9 @@
     }
   }
   document.addEventListener("DOMContentLoaded", async () => {
+    addEstateMonitor();
+    const tl = document.getElementById("tiles");
+    if (tl) new MutationObserver(addEstateMonitor).observe(tl, { childList: true });
     await meReady;
     addSignIn();
     loadGh();

@@ -38,6 +38,7 @@ The server version below adds sign-in, uploads from the site and shared quotes, 
 | `DATA_DIR` | yes in hosting | Folder for saved quotes; put it on a persistent disk (`/data` in Docker) |
 | `VIEWER_PASSWORD` | no | Team password for everyone who isn't an admin. Leave empty to keep the site open |
 | `PORT` | no | Defaults to 3000 |
+| `ESTATE_MONITOR_URL` | no | Where the home page's **Estate Monitor** tile and menu link go. Defaults to https://estate-monitor-production.up.railway.app |
 
 ## Run it on your computer
 
