@@ -1,19 +1,20 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>UC Order Flow</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<title>UC Order Hub · Tayo Communications</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: left rail shows the whole lead-to-order journey; right pane is the live step-1 prototype. */
 :root{
-  --bg:#f5f7f9; --surface:#ffffff; --fg:#14202b; --muted:#5b6b78; --line:#dbe2e8;
-  --accent:#0b6e8a; --accent-soft:#e3f1f5; --done:#2f7d4f; --warn:#b26a00; --todo:#9aa7b2;
-  --display:"Sora",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --bg:#f4f6fb; --surface:#ffffff; --fg:#0b1533; --muted:#5d6785; --line:#e3e7f1;
+  --accent:#2e58ff; --accent-soft:#eaefff; --done:#0c8a2e; --warn:#b26a00; --todo:#a3abc2;
+  --navy:#071233; --navy-2:#242571; --grad:linear-gradient(120deg,#5b4eff 0%,#2e58ff 50%,#2b98ed 100%);
+  --display:"Plus Jakarta Sans",system-ui,sans-serif; --body:"Plus Jakarta Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f161c; --surface:#16212a; --fg:#e4ebf0; --muted:#93a3b0; --line:#2a3743;
-  --accent:#4fb6d3; --accent-soft:#17323d; --done:#5dbb83; --warn:#e3a33b; --todo:#5f6e7a; color-scheme:dark}}
+  --bg:#070d22; --surface:#0f1836; --fg:#e6eaf7; --muted:#9aa4c4; --line:#222d52;
+  --accent:#7d95ff; --accent-soft:#18245a; --done:#4cc76a; --warn:#f4b43c; --todo:#4f5a7d; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f161c; --surface:#16212a; --fg:#e4ebf0; --muted:#93a3b0; --line:#2a3743;
-  --accent:#4fb6d3; --accent-soft:#17323d; --done:#5dbb83; --warn:#e3a33b; --todo:#5f6e7a; color-scheme:dark}
+  --bg:#070d22; --surface:#0f1836; --fg:#e6eaf7; --muted:#9aa4c4; --line:#222d52;
+  --accent:#7d95ff; --accent-soft:#18245a; --done:#4cc76a; --warn:#f4b43c; --todo:#4f5a7d; color-scheme:dark}
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;padding:24px 16px}
 .wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:280px 1fr;gap:28px}
@@ -287,9 +288,42 @@ table.qty select{padding:7px 8px;border:1px solid var(--line);border-radius:7px;
 .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:8px 16px}
 .rtg{display:grid;gap:8px}
 table.qty th small{display:block;text-transform:none;letter-spacing:0;font-size:11.5px;color:var(--muted)}
+
+/* ---- Tayo Communications theme, matched to Estate Monitor ---- */
+body{padding-top:0}
+.top{max-width:none;margin:0 -16px 26px;padding:14px max(16px,calc((100% - 1120px)/2));background:linear-gradient(100deg,var(--navy) 0%,var(--navy) 45%,var(--navy-2) 100%);color:#fff;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(125,149,255,.45),transparent)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;box-shadow:0 4px 14px rgba(46,88,255,.45)}
+.brand .bt{display:grid;line-height:1.15}
+.brand .bt b{font-weight:800;font-size:16px}
+.brand .bt small{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#9fb0e6}
+.top .menu a{color:#c9d3f5}
+.top .menu a:hover,.top .menu a:focus-visible{background:rgba(255,255,255,.08);color:#fff}
+.top .menu a[aria-current="page"]{background:rgba(46,88,255,.28);color:#fff}
+.top .menu a.btn{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(46,88,255,.35)}
+.btn{background:var(--grad);color:#fff;border-radius:10px}
+.btn.ghost{background:transparent;color:var(--accent)}
+h1,h2,h3{letter-spacing:-.01em}
+.hero h1,.home .hero h1,.dash h1{font-weight:800}
+.app,.tile,.panel,.stat,.ph{border-color:var(--line);box-shadow:0 1px 2px rgba(11,21,51,.04),0 6px 20px rgba(11,21,51,.04)}
+.tile.primary{border:0;background:var(--grad);color:#fff}
+.tile.primary .eyebrow,.tile.primary p,.tile.primary li a::after{color:rgba(255,255,255,.8)}
+.tile.primary h2,.tile.primary li a{color:#fff}
+.tile.primary ul{border-top-color:rgba(255,255,255,.25)}
+.tile.primary li a:hover,.tile.primary li a:focus-visible{color:#dfe6ff}
+.tile.primary .btn{background:#fff;color:var(--accent);box-shadow:none}
+.stat{border-top:3px solid var(--accent)}
+.rail{background:linear-gradient(180deg,var(--navy),#0b1a4a);color:#e6eaf7;border-radius:14px;padding:18px 14px;align-self:start}
+.rail .eyebrow,.rail span.d,.rail .note{color:#8f9cc8}
+.rail .note{border-top-color:rgba(255,255,255,.1)}
+.rail li.now{background:rgba(46,88,255,.22)}
+.rail .dot{border-color:#3a4677;color:#8f9cc8}
+.rail .now .dot{border-color:#7d95ff;color:#fff;background:#2e58ff}
+.rail li.past .dot{border-color:#2fbf5a;color:#2fbf5a}
 </style>
 
-<header class="top"><a class="brand" href="#home">UC Order Hub</a>
+<header class="top"><a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="bt"><b>UC Order Hub</b><small>Tayo Communications</small></span></a>
   <nav class="menu" id="menu" aria-label="Main">
     <a href="#home" data-v="home">Home</a>
     <a href="#dashboard" data-v="dashboard">Dashboard</a>
@@ -369,12 +403,12 @@ const DATASETS=[
     used:"Country list, ISO codes, number ranges, porting, restrictions, required documents",sheets:[0]},
   {key:"pricebook",file:"data/pricebook-gsip.json",label:"GSIP price book",orig:"PriceBook GSIP.xlsx",
     used:"Number and channel NRC/MRC, new country setup charge, domestic and international per-minute rates",sheets:["PSTN Rates","Domestic Rates","International AtoZ Rates"]},
-  {key:"equipment",file:"data/equipment-skus.json",label:"Equipment and add-on SKUs",orig:"Tata_UC_SKU_to_AudioCodes_Live_Mapping.xlsx",
+  {key:"equipment",file:"data/equipment-skus.json",label:"Equipment and add-on SKUs",orig:"Tayo_UC_SKU_to_AudioCodes_Live_Mapping.xlsx",
     used:"Cloud and on-prem SBCs, ATAs, support, platform and operator connections, with list prices",sheets:["SKU Mapping"]},
   {key:"team",file:"data/delivery-team.json",label:"Delivery team (Day 1 and Day 2)",orig:"Delivery Team.xlsx",
     used:"Project manager, design architect and porting rates by month, plan availability, Day 2 service delivery managers",sheets:[0]},
-  {key:"pops",file:"data/tc-pops.json",label:"Tata PoPs and connector options",orig:"tc-pops.xlsx",
-    used:"Tata PoPs by region with signalling and media IPs, encryption, routing and cluster options, platform connector names",sheets:["PoPs","Connector options"]}
+  {key:"pops",file:"data/tc-pops.json",label:"Tayo PoPs and connector options",orig:"tc-pops.xlsx",
+    used:"Tayo PoPs by region with signalling and media IPs, encryption, routing and cluster options, platform connector names",sheets:["PoPs","Connector options"]}
 ];
 const RAW={};      // key -> {sheets:{name:rows[][]}, source:"bundled"|"uploaded", fileName, uploadedAt}
 let DATA=null;     // parsed model
@@ -494,8 +528,8 @@ async function loadData(){
 }
 
 // ================= Connectors and routing =================
-// A connector links the customer's voice infrastructure to Tata Communications. Each customer site gets two links, one to each of
-// two Tata PoPs in its region. Platform connectors (Microsoft, Webex, Zoom) are created from the solution. Clusters group connectors for failover.
+// A connector links the customer's voice infrastructure to Tayo Communications. Each customer site gets two links, one to each of
+// two Tayo PoPs in its region. Platform connectors (Microsoft, Webex, Zoom) are created from the solution. Clusters group connectors for failover.
 function parsePoPs(rows){
   const hi=findRow(rows,c=>/^pop code$/i.test(c)); if(hi<0)throw new Error('no "PoP code" header');
   const H=rows[hi].map(txt),col=re=>H.findIndex(h=>re.test(h));
@@ -546,7 +580,7 @@ function connIssues(c){
   if(c.kind!=="sbc")return [];const o=[],l=ipList(c.ips),bad=l.filter(x=>!ipOk(x));
   if(!c.iso)o.push("Choose the site country.");
   if(!l.length)o.push("Enter at least one SBC IP address or FQDN.");else if(bad.length)o.push(`Not a valid IP address or FQDN: ${bad.join(", ")}.`);
-  if(!c.pops[0]||c.pops[0]===c.pops[1])o.push("Pick two different Tata PoPs so the site stays up if one fails.");
+  if(!c.pops[0]||c.pops[0]===c.pops[1])o.push("Pick two different Tayo PoPs so the site stays up if one fails.");
   return o;
 }
 const clusterIssues=k=>k.members.length<2?["Add at least two connectors to the cluster."]:[];
@@ -557,21 +591,21 @@ function clusterSentence(k){const m=k.members.map(connLabel);if(!m.length)return
   return /fail|overflow/i.test(k.mode)?`${scope}: ${m[0]} first${m.slice(1).map(x=>`, then ${x}`).join("")}.`:`${scope}: shared across ${m.join(", ")}.`}
 function routingQuoteHTML(){
   syncConnectors();
-  return `<div class="section"><h3>Connectors and routing</h3><div class="tbl"><table class="sumt"><thead><tr><th>Connector</th><th>Site</th><th>Customer SBC</th><th>Tata PoPs</th><th>Encryption and routing</th></tr></thead><tbody>
-    ${S.connectors.map(c=>c.kind==="platform"?`<tr><td><b>${esc(c.name)}</b></td><td colspan="4">Platform connector, set up by Tata Communications</td></tr>`:
+  return `<div class="section"><h3>Connectors and routing</h3><div class="tbl"><table class="sumt"><thead><tr><th>Connector</th><th>Site</th><th>Customer SBC</th><th>Tayo PoPs</th><th>Encryption and routing</th></tr></thead><tbody>
+    ${S.connectors.map(c=>c.kind==="platform"?`<tr><td><b>${esc(c.name)}</b></td><td colspan="4">Platform connector, set up by Tayo Communications</td></tr>`:
       `<tr><td><b>${esc(c.name)}</b></td><td>${esc([c.city,c.iso&&country(c.iso).name].filter(Boolean).join(", "))}</td><td>${esc(ipList(c.ips).join(", "))}</td><td>${c.pops.map(x=>esc((pop(x)||{}).city||x)).join(" and ")}</td><td>${esc(c.enc)}<small>${esc(c.routing)}</small></td></tr>`).join("")}
     ${S.clusters.map(k=>`<tr><td><b>${esc(k.name)}</b><small>Cluster · ${esc(k.mode)}</small></td><td colspan="4">${esc(clusterSentence(k))}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
 function stepRouting(){
   syncConnectors();
   $("o-title").textContent="Connectors and routing";
-  $("o-lede").textContent="A connector links the customer's voice infrastructure to Tata Communications. Every customer site connects to two Tata PoPs in its region, so calls keep flowing if one fails. Group connectors into clusters to set up failover between them.";
+  $("o-lede").textContent="A connector links the customer's voice infrastructure to Tayo Communications. Every customer site connects to two Tayo PoPs in its region, so calls keep flowing if one fails. Group connectors into clusters to set up failover between them.";
   const sel=(f,id,list,cur,lab)=>`<label class="fld"><span>${lab}</span><select data-c="${id}" data-f="${f}">${list.map(o=>`<option${o.name===cur?" selected":""}>${esc(o.name)}</option>`).join("")}</select></label>`;
-  const popSel=(c,i)=>`<label class="fld"><span>${i?"Secondary":"Primary"} Tata PoP</span><select data-c="${c.id}" data-f="pop${i}">${["APAC","EMEA","Americas"].map(r=>`<optgroup label="${r}">${DATA.POPS.filter(p=>p.region===r).map(p=>`<option value="${p.code}"${c.pops[i]===p.code?" selected":""}>${esc(p.city)} (${p.code})</option>`).join("")}</optgroup>`).join("")}</select></label>`;
+  const popSel=(c,i)=>`<label class="fld"><span>${i?"Secondary":"Primary"} Tayo PoP</span><select data-c="${c.id}" data-f="pop${i}">${["APAC","EMEA","Americas"].map(r=>`<optgroup label="${r}">${DATA.POPS.filter(p=>p.region===r).map(p=>`<option value="${p.code}"${c.pops[i]===p.code?" selected":""}>${esc(p.city)} (${p.code})</option>`).join("")}</optgroup>`).join("")}</select></label>`;
   const popInfo=code=>{const p=pop(code);return p?`<div><b>${esc(p.city)}</b> <code>${esc(p.ip)}</code><small>Media ${esc(p.media)} · ${esc(p.ports)}</small></div>`:""};
   const countries=[...new Set([...picked,...DATA.COUNTRIES.map(c=>c.iso)])];
   const card=c=>{
-    if(c.kind==="platform")return `<div class="conn plat"><div class="connh"><b>${esc(c.name)}</b><span class="pill">Platform connector</span></div><p class="fine">Added from the solution and the platform and operator connections on the equipment step. Tata Communications sets up this connection from its own PoPs, so there's nothing to configure here.</p></div>`;
+    if(c.kind==="platform")return `<div class="conn plat"><div class="connh"><b>${esc(c.name)}</b><span class="pill">Platform connector</span></div><p class="fine">Added from the solution and the platform and operator connections on the equipment step. Tayo Communications sets up this connection from its own PoPs, so there's nothing to configure here.</p></div>`;
     const iss=connIssues(c),r=opt("routing").find(x=>x.name===c.routing),e=opt("encryption").find(x=>x.name===c.enc);
     return `<div class="conn" data-card="${c.id}"><div class="connh"><input class="cname" data-c="${c.id}" data-f="name" value="${esc(c.name)}" aria-label="Connector name"><span class="pill">${c.iso?regionOf(c.iso):"Site"} · 2 links</span><button class="act" data-del="${c.id}">Remove</button></div>
       <div class="cgrid">
@@ -597,8 +631,8 @@ function stepRouting(){
   const draw=()=>{
     const sites=S.connectors.filter(c=>c.kind==="sbc"),plats=S.connectors.filter(c=>c.kind==="platform");
     $("o-body").innerHTML=`<div id="rt">
-      <div class="stats">${[[sites.length,"Customer sites"],[sites.length*2,"Links to Tata PoPs"],[plats.length,"Platform connectors"],[S.clusters.length,"Clusters"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
-      ${DATA.POPS_SAMPLE?`<p class="fine">Tata PoP addresses are sample data from the PoP file. Replace them on the Data files page.</p>`:""}
+      <div class="stats">${[[sites.length,"Customer sites"],[sites.length*2,"Links to Tayo PoPs"],[plats.length,"Platform connectors"],[S.clusters.length,"Clusters"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
+      ${DATA.POPS_SAMPLE?`<p class="fine">Tayo PoP addresses are sample data from the PoP file. Replace them on the Data files page.</p>`:""}
       <div class="section"><h3>Connectors</h3><div class="conns">${S.connectors.map(card).join("")}</div><button class="btn ghost" id="addc">Add a site connector</button></div>
       <div class="section"><h3>Clusters (advanced routing)</h3><p class="fine" style="margin:-6px 0 12px">Optional. A cluster groups connectors so one backs up another, for example US backed up by Europe, or Microsoft falling back to a GSIP site.</p>
         <div class="conns">${S.clusters.map(ccard).join("")}</div><button class="btn ghost" id="addk"${S.connectors.length<2?' aria-disabled="true" title="Add a second connector first"':""}>Add a cluster</button></div></div>`;
@@ -636,7 +670,7 @@ const SOLUTIONS=[
   {id:"zoom",name:"Zoom powered solutions",tag:"Zoom Phone",note:"PSTN calling into Zoom Phone.",variants:null}
 ];
 const STEPS=[["Solution","GSIP, Microsoft, Cisco or Zoom."],["Plan","Connection type and service plan."],["Countries","Where the customer needs service."],
-  ["Quantities","Numbers, channels, users and sites per country."],["Summary","Plan, quantities and quotation."],["Equipment","SBCs, ATAs and other add-ons."],["Connectors and routing","Customer sites, Tata PoPs and failover clusters."],["Delivery team","Day 1 project team and Day 2 support."],
+  ["Quantities","Numbers, channels, users and sites per country."],["Summary","Plan, quantities and quotation."],["Equipment","SBCs, ATAs and other add-ons."],["Connectors and routing","Customer sites, Tayo PoPs and failover clusters."],["Delivery team","Day 1 project team and Day 2 support."],
   ["Company and contact","Who the quote is for."],["Quotation","The final quote, linked to the customer."],["Order enrichment","Where to ship equipment and which entity takes it."],["Order and provisioning","Orchestration layer sends the order to each vendor."]];
 const LAST_BUILT=10;
 const S={step:0,sol:null,variant:null,plan:null,picked:new Set(),qty:{},addons:{},team:{},sdm:{},cust:EMPTY_CUST(),regions:{},conn:{},connectors:[],clusters:[],ship:EMPTY_SHIP(),links:null};
@@ -853,7 +887,7 @@ function stepAddons(){
     const mine=plat?skus.find(k=>PLATFORM_FOR[S.sol]&&PLATFORM_FOR[S.sol].test(k.name)):null;
     const opts=cur=>skus.map(k=>`<option value="${esc(k.code)}"${k.code===cur?" selected":""}>${esc(plat?platLabel(k):k.name)} · ${money(k.price)} ${esc(k.charge)}</option>`).join("");
     const iso=[...new Set([...picked,...DATA.COUNTRIES.map(x=>x.iso)])];
-    return `<div class="section"><h3>${esc(cat)}s</h3><p class="fine">${plat?`Connect Tata voice to each platform the customer uses, such as their calling platform and contact centres. Add one connection per platform.${mine?` ${esc(platLabel(mine))} matches the solution you chose.`:""}`:"Connect to other telecom operators where the customer keeps an existing carrier or Tata has no domestic PSTN. Add one connection per operator."}</p>
+    return `<div class="section"><h3>${esc(cat)}s</h3><p class="fine">${plat?`Connect Tayo voice to each platform the customer uses, such as their calling platform and contact centres. Add one connection per platform.${mine?` ${esc(platLabel(mine))} matches the solution you chose.`:""}`:"Connect to other telecom operators where the customer keeps an existing carrier or Tayo has no domestic PSTN. Add one connection per operator."}</p>
       <div class="skus">${list.map((x,i)=>{const k=DATA.EQUIP.find(s=>s.code===x.code)||skus[0];return `<div class="sku on"><div class="skuh"><div><b>${plat?"Platform":"Operator"} connection ${i+1}</b><code>${esc(k.code)}</code></div><div class="skup"><b>${money(k.price)}</b><small>${esc(k.uom)} · ${esc(k.charge)}</small></div></div>
         <div class="form">${plat||skus.length>1?`<label class="fld"><span>${plat?"Platform":"Connection type"}</span><select data-link="${plat?"plat":"opr"}" data-id="${x.id}" data-k="code">${opts(x.code)}</select></label>`:""}
           ${plat?"":`<label class="fld"><span>Operator name</span><input data-link="opr" data-id="${x.id}" data-k="operator" value="${esc(x.operator)}" placeholder="e.g. BT, Vodafone, AT&amp;T"></label>
@@ -1201,9 +1235,9 @@ function buildWorkbook(){
    var psTot={d1:`'${T.ps}'!G${d1tr}`,d2:`'${T.ps}'!G${d2tr}`};
    tabs.push([T.ps,xlSheet(rows,[22,32,24,18,9,14,14,26])]);}
   // Connectors and routing (configuration, no charge)
-  {syncConnectors();const rows=[["Connectors and routing"],["Each customer site connects to two Tata Communications PoPs for redundancy. Configuration only: nothing on this tab is charged."],[],
-    H(["Connector","Type","Site","Region","Customer SBC addresses","Customer media range","Primary Tata PoP","Primary PoP IP","Secondary Tata PoP","Secondary PoP IP","Encryption","Routing between PoPs"])];
-   S.connectors.forEach(c=>{if(c.kind==="platform"){rows.push([c.name,"Platform connector","Set up by Tata Communications","","","","","","","","",""]);return}
+  {syncConnectors();const rows=[["Connectors and routing"],["Each customer site connects to two Tayo Communications PoPs for redundancy. Configuration only: nothing on this tab is charged."],[],
+    H(["Connector","Type","Site","Region","Customer SBC addresses","Customer media range","Primary Tayo PoP","Primary PoP IP","Secondary Tayo PoP","Secondary PoP IP","Encryption","Routing between PoPs"])];
+   S.connectors.forEach(c=>{if(c.kind==="platform"){rows.push([c.name,"Platform connector","Set up by Tayo Communications","","","","","","","","",""]);return}
      const a=pop(c.pops[0])||{},b=pop(c.pops[1])||{};
      rows.push([c.name,"Customer site (2 links)",[c.city,c.iso&&country(c.iso).name].filter(Boolean).join(", "),c.iso?regionOf(c.iso):"",ipList(c.ips).join(", "),c.media,`${a.city||""} (${a.code||""})`,a.ip||"",`${b.city||""} (${b.code||""})`,b.ip||"",c.enc,/weight/i.test(c.routing)?`${c.routing} ${c.weight}/${100-c.weight}`:c.routing])});
    rows.push([],["Clusters"]);
@@ -1232,7 +1266,7 @@ function buildWorkbook(){
 
   // Summary tab
   const eq=(cat,col)=>`SUMIF('${T.equip}'!A${equipRange.first}:A${equipRange.last},"${cat}",'${T.equip}'!${col}${equipRange.first}:${col}${equipRange.last})`;
-  const rows=[["Tata Communications  |  UC quotation"],["Quote",editing||"Draft"],["Prepared",today],["Valid until",valid],["Customer",c.company],["Headquarters",c.hq],["Contact",[c.pName,c.pEmail].filter(Boolean).join(", ")],
+  const rows=[["Tayo Communications  |  UC quotation"],["Quote",editing||"Draft"],["Prepared",today],["Valid until",valid],["Customer",c.company],["Headquarters",c.hq],["Contact",[c.pName,c.pEmail].filter(Boolean).join(", ")],
     ["Solution",[s.name,S.variant,hasPlan?P.names[S.plan]+" plan":null].filter(Boolean).join(" · ")],["Contract term (months)",term],["Currency","USD"],[],
     H(["Charge","Details tab","Quantity","Monthly (MRC)","One time (NRC)","Annual"])];
   const h=rows.length;
@@ -1252,16 +1286,16 @@ function buildWorkbook(){
   wb.Workbook={CalcPr:{fullCalcOnLoad:true}};
   return wb;
 }
-// ---- Tata Communications styling (ExcelJS, loaded only when a quote is downloaded) ----
-// Colours are close to the Tata Communications palette; change them here if brand gives exact codes.
-const BRAND={navy:"0A2A66",blue:"1E4FA3",accent:"00A3E0",light:"EAF1FB",total:"D6E4F7",line:"C9D6EA",grey:"5B6B82"};
+// ---- Tayo Communications styling (ExcelJS, loaded only when a quote is downloaded) ----
+// Colours match the Estate Monitor theme (navy, blue, violet).
+const BRAND={navy:"071233",blue:"2E58FF",accent:"5B4EFF",light:"EEF1FF",total:"DDE4FF",line:"D5DBEE",grey:"5D6785"};
 let _xj=null;
 function loadExcelJS(){return _xj||(_xj=new Promise((ok,no)=>{if(window.ExcelJS)return ok(window.ExcelJS);
   const sc=document.createElement("script");sc.src="vendor/exceljs-4.4.0.min.js";
   sc.onload=()=>window.ExcelJS?ok(window.ExcelJS):no(new Error("ExcelJS missing"));sc.onerror=()=>{_xj=null;no(new Error("The Excel styling library didn't load"))};document.head.appendChild(sc)}))}
 async function styledWorkbook(sx){
   const EX=await loadExcelJS(),wb=new EX.Workbook();
-  wb.creator="Tata Communications UC Order Hub";wb.created=new Date();wb.calcProperties={fullCalcOnLoad:true};
+  wb.creator="Tayo Communications UC Order Hub";wb.created=new Date();wb.calcProperties={fullCalcOnLoad:true};
   const fill=c=>({type:"pattern",pattern:"solid",fgColor:{argb:"FF"+c}}),thin=c=>({style:"thin",color:{argb:"FF"+c}});
   const box={top:thin(BRAND.line),bottom:thin(BRAND.line),left:thin(BRAND.line),right:thin(BRAND.line)};
   sx.SheetNames.forEach((name,si)=>{
